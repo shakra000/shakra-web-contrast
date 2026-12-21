@@ -353,4 +353,7 @@ footer a { color: var(--text); }
   .fixbox { border: 1px solid #999 !important; background: #fff !important; }
   .fixbox .fixtext code { color: #000 !important; }
   .big .num { color: #000 !important; }
+  .vlabel, .vlabel small, .vneed, .fixtext, .summary, .big .of { color: #000 !important; }
+  .vlabel small { color: #444 !important; }
+  .fixbox button { display: none !important; }
 }
