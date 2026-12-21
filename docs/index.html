@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your text readable? Contrast checker · Shakra</title>
+<meta name="description" content="Pick a text colour and a background colour and see the contrast ratio, which WCAG levels it passes, and the closest colour that passes. Free, no account, nothing leaves your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Is your text readable?</h1>
+  <p class="lede">Pick the colour of your text and the colour behind it. You get the contrast ratio, which accessibility levels it passes, and the closest colour to yours that passes, so a page that looked fine on your screen is still readable on a phone in the sun.</p>
+  <p class="lede ar" lang="ar" dir="rtl">اختَر لون النص ولون الخلفية، وشوف نسبة التباين وإذا الصفحة مقروءة حسب معايير WCAG، وبيعطيك أقرب لون إله نفس الإحساس ويمرّ الاختبار — كل شي بالمتصفح، بلا رفع وبلا حساب.</p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="The two colours">
+      <h2>1. The two colours</h2>
+      <div class="pickers">
+        <label class="picker">
+          <span class="field-label">Text colour</span>
+          <span class="row">
+            <input type="color" id="text-pick" value="#777777" aria-label="Text colour picker">
+            <input type="text" id="text" value="#777777" spellcheck="false" dir="ltr" aria-label="Text colour hex">
+          </span>
+        </label>
+        <label class="picker">
+          <span class="field-label">Background colour</span>
+          <span class="row">
+            <input type="color" id="bg-pick" value="#ffffff" aria-label="Background colour picker">
+            <input type="text" id="bg" value="#ffffff" spellcheck="false" dir="ltr" aria-label="Background colour hex">
+          </span>
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="primary" id="swap">Swap the two</button>
+        <button type="button" class="ghost" id="sample">Try Shakra's palette</button>
+        <button type="button" class="ghost" id="reset">Back to a white page</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <p class="hint">Hex colours only, like <code>#1b2635</code> or <code>#fff</code>. Nothing is uploaded: the maths happens in this tab.</p>
+    </section>
+
+    <section class="card result-col" aria-label="The result">
+      <div class="result-head">
+        <h2>2. The result</h2>
+        <p id="summary" class="summary"></p>
+      </div>
+      <div class="big"><span id="ratio" class="num">—</span><span class="of">contrast ratio</span></div>
+      <div id="verdicts" class="rows" role="table" aria-label="Which levels this pairing passes"></div>
+      <div id="preview" class="preview" aria-label="Preview of your two colours">
+        <p class="sample-title">A heading in your text colour</p>
+        <p class="sample-body">Body text at the size most pages use. If this is hard to read here, it is hard to read for everyone.</p>
+        <p class="sample-small">Small print, the first thing to disappear on a phone in daylight.</p>
+      </div>
+      <div id="fix" class="fixbox" hidden>
+        <span class="sw" id="fix-sw"></span>
+        <span class="fixtext" id="fix-text"></span>
+        <button type="button" class="ghost" id="fix-use">Use it</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card explain">
+    <h2>What the levels mean</h2>
+    <ul>
+      <li><strong>AA · body text</strong> needs <code>4.5:1</code>. This is the level to aim for on anything people read.</li>
+      <li><strong>AA · large text</strong> needs <code>3:1</code>. Large means <code>24px</code> (18pt), or <code>19px</code> (14pt) when bold.</li>
+      <li><strong>AAA · body text</strong> needs <code>7:1</code>. The stricter level; good for long reading and for small screens.</li>
+      <li><strong>AAA · large text</strong> needs <code>4.5:1</code>.</li>
+      <li><strong>Icons and borders</strong> that carry meaning need <code>3:1</code>, the same as large text.</li>
+      <li>Decorative lines and disabled buttons are not held to these numbers. Everything that carries words is.</li>
+    </ul>
+  </section>
+
+  <p class="note">The ratio is the WCAG 2.1 formula over relative luminance, computed here with no library. Rounding to a hex colour can move a ratio by a hundredth, so the suggested colour is checked again after rounding and only offered if it still passes.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No tracking, no network calls.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="contrast.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
