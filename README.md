@@ -1,4 +1,8 @@
-# shakra-web-contrast
+# contrast — WCAG colour contrast checker
+
+Check the contrast between your text and your background: the ratio, AA and AAA verdicts, and the closest colour that passes.
+
+Live page: **https://shakra000.github.io/shakra-web-contrast/**
 
 **بالعربي:** صفحة تفحص التباين بين لون النص ولون الخلفية: تعطيك النسبة، وتقول لك إذا الصفحة مقروءة حسب معايير WCAG AA و AAA، وبتقترح أقرب لون نص تاني يمرّ الاختبار — بلا رفع وبلا حساب.
 
